@@ -1,0 +1,67 @@
+{
+  "name": "apica-vscode",
+  "displayName": "Apica Language Extension",
+  "description": "Official VS Code extension for the Apica language.",
+  "version": "0.2.0",
+  "publisher": "LucaStarz42",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Apica-System/vscode-extension.git"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguage:apica"
+  ],
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^18.17.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.1.6"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "apica",
+        "aliases": [
+          "Apica",
+          "apica"
+        ],
+        "extensions": [
+          ".apc"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "apica",
+        "scopeName": "source.apc",
+        "path": "./syntaxes/apica.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "Apica extension configurations",
+      "properties": {
+        "apic.compilerPath": {
+          "type": "string",
+          "description": "Absolute path to the apic compiler binary (e.g., /usr/local/bin/apic or C:\\apic\\apic.exe)"
+        }
+      }
+    }
+  }
+}
