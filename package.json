@@ -2,7 +2,7 @@
   "name": "apica-vscode",
   "displayName": "Apica Language Extension",
   "description": "Official VS Code extension for the Apica language.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "LucaStarz42",
   "repository": {
     "type": "git",

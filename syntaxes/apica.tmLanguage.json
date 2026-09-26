@@ -115,7 +115,7 @@
         },
         {
           "name": "keyword.other.apica",
-          "match": "\\b(const|var|global|specs|entry|func|lambda)\\b"
+          "match": "\\b(const|var|global|specs|entry|func|lambda|_array_|_list_)\\b"
         }
       ]
     },
