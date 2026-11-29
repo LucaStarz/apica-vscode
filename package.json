@@ -1,37 +1,28 @@
 {
   "name": "apica-vscode",
-  "displayName": "Apica Language Extension",
-  "description": "Official VS Code extension for the Apica language.",
-  "version": "0.2.1",
+  "displayName": "Apica Language Support",
+  "description": "Syntax highlighting and Language Server Protocol support for Apica (.apc) via apic lsp",
+  "version": "0.4.0",
   "publisher": "LucaStarz42",
+  "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Apica-System/vscode-extension.git"
+    "url": "https://github.com/LucaStarz/apica-vscode.git"
   },
+  "bugs": {
+    "url": "https://github.com/LucaStarz/apica-vscode/issues"
+  },
+  "homepage": "https://github.com/LucaStarz/apica-vscode#readme",
   "engines": {
-    "vscode": "^1.80.0"
+    "vscode": "^1.85.0"
   },
   "categories": [
-    "Programming Languages",
-    "Linters"
+    "Programming Languages"
   ],
-  "main": "./out/extension.js",
   "activationEvents": [
     "onLanguage:apica"
   ],
-  "scripts": {
-    "vscode:prepublish": "npm run compile",
-    "compile": "tsc -p ./",
-    "watch": "tsc -watch -p ./"
-  },
-  "dependencies": {
-    "vscode-languageclient": "^9.0.1"
-  },
-  "devDependencies": {
-    "@types/node": "^18.17.0",
-    "@types/vscode": "^1.80.0",
-    "typescript": "^5.1.6"
-  },
+  "main": "./out/extension.js",
   "contributes": {
     "languages": [
       {
@@ -49,19 +40,70 @@
     "grammars": [
       {
         "language": "apica",
-        "scopeName": "source.apc",
+        "scopeName": "source.apica",
         "path": "./syntaxes/apica.tmLanguage.json"
       }
     ],
+    "commands": [
+      {
+        "command": "apica.restartServer",
+        "title": "Apica: Restart Language Server"
+      },
+      {
+        "command": "apica.showOutput",
+        "title": "Apica: Show Language Server Output"
+      }
+    ],
     "configuration": {
-      "type": "object",
-      "title": "Apica extension configurations",
+      "title": "Apica",
       "properties": {
-        "apic.compilerPath": {
+        "apica.server.path": {
           "type": "string",
-          "description": "Absolute path to the apic compiler binary (e.g., /usr/local/bin/apic or C:\\apic\\apic.exe)"
+          "default": "apic",
+          "description": "Path to the apic executable. A bare name is looked up in PATH (and ~/.cargo/bin, ~/.local/bin); `~` and `${workspaceFolder}` are expanded, relative paths are resolved against the workspace.",
+          "scope": "machine-overridable"
+        },
+        "apica.server.args": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "lsp"
+          ],
+          "description": "Arguments passed to the apic executable to start the LSP server.",
+          "scope": "machine-overridable"
+        },
+        "apica.trace.server": {
+          "type": "string",
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ],
+          "default": "off",
+          "description": "Traces communication between VS Code and the Apica language server.",
+          "scope": "window"
         }
       }
+    },
+    "configurationDefaults": {
+      "[apica]": {
+        "editor.semanticHighlighting.enabled": true
+      }
     }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
   }
 }

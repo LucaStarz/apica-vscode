@@ -1,36 +1,38 @@
 {
   "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
-  "name": "apica",
-  "scopeName": "source.apc",
+  "name": "Apica",
+  "scopeName": "source.apica",
   "patterns": [
     {
-      "match": "\\b(entry|func)\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
-      "captures": {
-        "1": { "name": "keyword.other.apica" },
-        "2": { "name": "entity.name.function.apica" }
-      }
+      "include": "#comments"
     },
     {
-      "match": "\\b(?![0-9])([\\w\\p{L}]+)(?=::)",
-      "captures": {
-        "1": { "name": "entity.name.tag.apica" }
-      }
+      "include": "#strings"
     },
     {
-      "match": "\\b(?![0-9])([\\w\\p{L}]+)(?=\\()",
-      "captures": {
-        "1": { "name": "entity.name.function.apica" }
-      }
+      "include": "#characters"
     },
-
-    { "include": "#comments" },
-    { "include": "#strings" },
-    { "include": "#constants" },
-    { "include": "#keywords" },
-    { "include": "#numbers" },
-    { "include": "#operators" },
-
-    { "include": "#identifiers" }
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#booleans-and-null"
+    },
+    {
+      "include": "#types"
+    },
+    {
+      "include": "#package-calls"
+    },
+    {
+      "include": "#function-calls"
+    },
+    {
+      "include": "#operators"
+    }
   ],
   "repository": {
     "comments": {
@@ -46,103 +48,126 @@
         }
       ]
     },
-
     "strings": {
       "patterns": [
-        { 
+        {
           "name": "string.quoted.double.apica",
           "begin": "\"",
           "end": "\"",
           "patterns": [
             {
-              "name": "constant.character.escape.hex.apica",
-              "match": "\\\\[xu][0-9a-fA-F]{8}"
-            },
-            {
-              "name": "constant.character.escape.octal.apica",
-              "match": "\\\\o[0-7]{11}"
-            },
-            {
-              "name": "constant.character.escape.binary.apica",
-              "match": "\\\\B[01]{32}"
-            },
-            {
               "name": "constant.character.escape.apica",
               "match": "\\\\."
             }
           ]
         },
         {
-          "name": "string.quoted.single.apica",
-          "begin": "'",
-          "end": "'",
-          "patterns": [
-            {
-              "name": "constant.character.escape.hex.apica",
-              "match": "\\\\[xu][0-9a-fA-F]{8}"
-            },
-            {
-              "name": "constant.character.escape.octal.apica",
-              "match": "\\\\o[0-7]{11}"
-            },
-            {
-              "name": "constant.character.escape.binary.apica",
-              "match": "\\\\B[01]{32}"
-            },
-            {
-              "name": "constant.character.escape.apica",
-              "match": "\\\\."
-            }
-          ]
+          "name": "string.quoted.other.raw.apica",
+          "begin": "`",
+          "end": "`"
         }
       ]
     },
-
-    "constants": {
+    "characters": {
       "patterns": [
         {
-          "name": "constant.language.apica",
-          "match": "\\b(true|false|null)\\b"
+          "name": "string.quoted.single.apica",
+          "match": "'(\\\\.|[^'\\\\])'"
         }
       ]
     },
-
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.binary.apica",
+          "match": "\\b0[bB][01_]+\\b"
+        },
+        {
+          "name": "constant.numeric.octal.apica",
+          "match": "\\b0[oO][0-7_]+\\b"
+        },
+        {
+          "name": "constant.numeric.hex.apica",
+          "match": "\\b0[xX][0-9a-fA-F_]+\\b"
+        },
+        {
+          "name": "constant.numeric.float.apica",
+          "match": "\\b[0-9][0-9_]*\\.[0-9][0-9_]*([eE][+-]?[0-9_]+)?\\b"
+        },
+        {
+          "name": "constant.numeric.integer.apica",
+          "match": "\\b[0-9][0-9_]*\\b"
+        }
+      ]
+    },
     "keywords": {
       "patterns": [
         {
           "name": "keyword.control.apica",
-          "match": "\\b(for|foreach|while|do|if|else|switch|case|default|break|continue|return|try|catch|finally|throw)\\b"
+          "match": "\\b(if|else|while|for|return|break|continue|try|catch|finally|throw)\\b"
         },
         {
-          "name": "keyword.other.apica",
-          "match": "\\b(const|var|global|specs|entry|func|lambda|_array_|_list_)\\b"
-        }
-      ]
-    },
-
-    "numbers": {
-      "patterns": [
+          "name": "keyword.declaration.apica",
+          "match": "\\b(specs|entry|func|var|const|global)\\b"
+        },
         {
-          "name": "constant.numeric.apica",
-          "match": "\\b(0x[0-9a-fA-F_]+|0b[01_]+|0o[0-7_]+|[0-9][0-9_]*(\\.[0-9][0-9_]*)?([eE][+-]?[0-9][0-9_]*)?)\\b"
-        }
-      ]
-    },
-
-    "operators": {
-      "patterns": [
-        {
-          "name": "keyword.control.less.apica",
+          "name": "keyword.operator.word.apica",
           "match": "\\b(as|typeof)\\b"
         }
       ]
     },
-
-    "identifiers": {
+    "booleans-and-null": {
       "patterns": [
         {
-          "name": "variable.name.apica",
-          "match": "\\b(?![0-9])([\\w\\p{L}]+)"
+          "name": "constant.language.boolean.apica",
+          "match": "\\b(true|false)\\b"
+        },
+        {
+          "name": "constant.language.null.apica",
+          "match": "\\bnull\\b"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "support.type.primitive.apica",
+          "match": "\\b(int|uint|float|bool|char|string|list|dict|reference|error|any|type)\\b(!)?"
+        }
+      ]
+    },
+    "package-calls": {
+      "patterns": [
+        {
+          "match": "\\b([A-Za-z_][A-Za-z0-9_]*)(::)",
+          "captures": {
+            "1": {
+              "name": "entity.name.namespace.apica"
+            },
+            "2": {
+              "name": "punctuation.separator.namespace.apica"
+            }
+          }
+        }
+      ]
+    },
+    "function-calls": {
+      "patterns": [
+        {
+          "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s*(?=\\()",
+          "captures": {
+            "1": {
+              "name": "entity.name.function.apica"
+            }
+          }
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.apica",
+          "match": "(\\+\\+|--|\\+=|-=|\\*=|/=|%=|<<=|>>=|&=|\\|=|\\^=|==|!=|<=|>=|<<|>>|&&|\\|\\||\\?\\.|[+\\-*/%=<>!&|^~?:])"
         }
       ]
     }

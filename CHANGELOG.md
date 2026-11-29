@@ -1,0 +1,54 @@
+# Changelog
+
+All notable changes to `apica-vscode` are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.4.0]
+
+First tracked release. It targets the language server of `apica-compiler` 0.4.0
+(`apic lsp`).
+
+### Added
+
+- `Apica: Show Language Server Output` command to open the server log.
+- Status bar item showing whether the language server is starting, running or
+  stopped; clicking it opens the server log.
+- Support for unsaved (`untitled:`) Apica documents.
+- `apic` is also searched in `~/.cargo/bin`, `~/.local/bin`, `/usr/local/bin` and
+  `/opt/homebrew/bin`, which VS Code launched from a desktop often leaves out of
+  its `PATH`.
+- `apica.server.path` expands `~` and `${workspaceFolder}` and resolves relative
+  paths against the workspace.
+- A notification offers to open the settings or the `apic` download page when the
+  executable cannot be found, and to show the logs when the server fails to start.
+- Semantic highlighting is enabled by default for Apica files.
+- Grammar: characters, booleans and `null`, types, `APICA::` package calls and
+  function calls get their own scopes.
+- Editor configuration: `<` / `>` brackets, surrounding pairs (including `` ` ``)
+  and auto-indentation on `{` / `}`.
+- `repository`, `bugs` and `homepage` fields in `package.json`.
+- README and changelog.
+
+### Changed
+
+- Start, stop and restart of the language server are serialized, so several
+  configuration changes in a row never start two servers.
+- Quotes no longer auto-close inside strings (and `'` inside comments).
+
+### Removed
+
+- The `**/*.apc` file watcher, which the server does not use.
+- The `makefile`; use `npx @vscode/vsce package` instead.
+
+### Fixed
+
+- `apica.trace.server` now traces the LSP traffic: the client id did not match the
+  setting prefix, so the setting was ignored.
+- The extension no longer fails to activate when `apic` is missing.
+
+[Unreleased]: https://github.com/LucaStarz/apica-vscode/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/LucaStarz/apica-vscode/releases/tag/v0.4.0
