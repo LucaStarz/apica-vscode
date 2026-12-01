@@ -7,6 +7,9 @@
       "include": "#comments"
     },
     {
+      "include": "#import-entries"
+    },
+    {
       "include": "#strings"
     },
     {
@@ -16,6 +19,9 @@
       "include": "#numbers"
     },
     {
+      "include": "#enum-declarations"
+    },
+    {
       "include": "#keywords"
     },
     {
@@ -23,6 +29,9 @@
     },
     {
       "include": "#types"
+    },
+    {
+      "include": "#builtin-enums"
     },
     {
       "include": "#package-calls"
@@ -45,6 +54,25 @@
           "name": "comment.block.apica",
           "begin": "/\\*",
           "end": "\\*/"
+        }
+      ]
+    },
+    "import-entries": {
+      "patterns": [
+        {
+          "comment": "`\"src/file.apc\" as Name` inside an import: the alias is a namespace.",
+          "match": "(\"(?:\\\\.|[^\"\\\\])*\")\\s+(as)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "string.quoted.double.apica"
+            },
+            "2": {
+              "name": "keyword.operator.word.apica"
+            },
+            "3": {
+              "name": "entity.name.namespace.apica"
+            }
+          }
         }
       ]
     },
@@ -100,6 +128,22 @@
         }
       ]
     },
+    "enum-declarations": {
+      "patterns": [
+        {
+          "comment": "`enum Name {`: `enum<…>` is a type, see #types.",
+          "match": "\\b(enum)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.declaration.apica"
+            },
+            "2": {
+              "name": "entity.name.type.enum.apica"
+            }
+          }
+        }
+      ]
+    },
     "keywords": {
       "patterns": [
         {
@@ -108,7 +152,7 @@
         },
         {
           "name": "keyword.declaration.apica",
-          "match": "\\b(specs|entry|func|var|const|global)\\b"
+          "match": "\\b(specs|entry|func|lambda|var|const|global|import|export)\\b"
         },
         {
           "name": "keyword.operator.word.apica",
@@ -132,7 +176,31 @@
       "patterns": [
         {
           "name": "support.type.primitive.apica",
-          "match": "\\b(int|uint|float|bool|char|string|list|dict|reference|error|any|type)\\b(!)?"
+          "match": "\\b(int|uint|float|bool|char|string|list|dict|reference|function|error|any|type)\\b(!)?"
+        },
+        {
+          "comment": "`enum<Name>`, the type of the values of an enumeration.",
+          "match": "\\b(enum)(?=\\s*<)",
+          "name": "support.type.primitive.apica"
+        }
+      ]
+    },
+    "builtin-enums": {
+      "patterns": [
+        {
+          "comment": "`APICA::Key`, the builtin enumeration of keyboard keys.",
+          "match": "\\b(APICA)(::)(Key)\\b",
+          "captures": {
+            "1": {
+              "name": "entity.name.namespace.apica"
+            },
+            "2": {
+              "name": "punctuation.separator.namespace.apica"
+            },
+            "3": {
+              "name": "support.type.enum.apica"
+            }
+          }
         }
       ]
     },

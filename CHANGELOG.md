@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0]
+
+Targets the language server of `apica-compiler` 0.5.0 (`apic lsp`), which adds
+function values, lambdas, enumerations and imports.
+
+### Added
+
+- Grammar: `lambda`, `enum`, `import` and `export` keywords, and the `function<…>`
+  and `enum<…>` types.
+- Grammar: the name of an `enum` declaration is highlighted as a type, and the alias
+  of an import entry (`"src/maths/utils.apc" as MathUtils`) as a namespace.
+- Grammar: `APICA::Key`, the builtin enumeration of keyboard keys.
+
 ## [0.4.0]
 
 First tracked release. It targets the language server of `apica-compiler` 0.4.0
@@ -50,5 +63,6 @@ First tracked release. It targets the language server of `apica-compiler` 0.4.0
   setting prefix, so the setting was ignored.
 - The extension no longer fails to activate when `apic` is missing.
 
-[Unreleased]: https://github.com/LucaStarz/apica-vscode/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/LucaStarz/apica-vscode/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/LucaStarz/apica-vscode/releases/tag/v0.5.0
 [0.4.0]: https://github.com/LucaStarz/apica-vscode/releases/tag/v0.4.0

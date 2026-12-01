@@ -7,12 +7,14 @@ Apica source files (`.apc`) and connects VS Code to the language server shipped 
 ## Features
 
 - Syntax highlighting (comments, strings, raw strings, characters, numbers, keywords,
-  types, `APICA::` package calls, function calls, operators).
+  types including `function<…>` and `enum<…>`, enumeration declarations, import
+  aliases, `APICA::` package calls and `APICA::Key`, function calls, operators).
 - Editor configuration: `//` and `/* */` comments, bracket matching, auto-closing and
   surrounding pairs, auto-indentation on `{` / `}`.
-- Everything `apic lsp` provides: diagnostics, hover, completion, signature help,
-  go to definition, find references, rename, document outline and semantic
-  highlighting.
+- Everything `apic lsp` provides: diagnostics (including the errors of imported
+  files), hover, completion (exported names after `Alias::`, enumeration members after
+  `Name.`), signature help, go to definition, find references, rename, document outline
+  and semantic highlighting. Version 0.5.0 of the extension targets `apic` 0.5.0.
 
 ## Requirements
 
