@@ -2,7 +2,7 @@
   "name": "apica-vscode",
   "displayName": "Apica Language Support",
   "description": "Syntax highlighting and Language Server Protocol support for Apica (.apc) via apic lsp",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "publisher": "LucaStarz42",
   "license": "MIT",
   "repository": {

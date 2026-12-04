@@ -7,7 +7,6 @@ import {
   LanguageClientOptions,
   ServerOptions,
   State,
-  TransportKind,
 } from "vscode-languageclient/node";
 
 // The client id must match the settings prefix: vscode-languageclient reads
@@ -137,10 +136,11 @@ async function startClient(): Promise<void> {
     return;
   }
 
+  // No `transport`: the client still talks over stdio, but `TransportKind.stdio` would
+  // append `--stdio` to the arguments, which `apic` before 0.5.0 rejects.
   const serverOptions: ServerOptions = {
     command,
     args,
-    transport: TransportKind.stdio,
     options: { cwd: vscode.workspace.workspaceFolders?.[0]?.uri.fsPath },
   };
 

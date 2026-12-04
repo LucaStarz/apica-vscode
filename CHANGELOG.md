@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.1]
+
+### Fixed
+
+- The language server no longer exits right after starting: the client added
+  `--stdio` to the `apic` command, which `apic` rejected (`Invalid option`), and
+  VS Code gave up after five attempts (`write EPIPE`).
+
 ## [0.5.0]
 
 Targets the language server of `apica-compiler` 0.5.0 (`apic lsp`), which adds
@@ -63,6 +71,7 @@ First tracked release. It targets the language server of `apica-compiler` 0.4.0
   setting prefix, so the setting was ignored.
 - The extension no longer fails to activate when `apic` is missing.
 
-[Unreleased]: https://github.com/LucaStarz/apica-vscode/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/LucaStarz/apica-vscode/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/LucaStarz/apica-vscode/releases/tag/v0.5.1
 [0.5.0]: https://github.com/LucaStarz/apica-vscode/releases/tag/v0.5.0
 [0.4.0]: https://github.com/LucaStarz/apica-vscode/releases/tag/v0.4.0
