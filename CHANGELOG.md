@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0]
+
+Targets the language server of `apica-compiler` 0.8.1 (`apic lsp`): structures
+(0.8.0) and their semantic highlighting (0.8.1).
+
+### Added
+
+- Grammar: `struct`, `public`, `private`, `constructor` and `this` keywords, with the
+  same scope as `var`, `func` or `export`, and the `struct<…>` type.
+- Grammar: the name of a `struct` declaration is highlighted as a type.
+- Grammar: `APICA::HourFormat` (builtin enumeration) and `APICA::AppInfo` (builtin
+  structure).
+
 ## [0.5.1]
 
 ### Fixed
@@ -71,7 +84,8 @@ First tracked release. It targets the language server of `apica-compiler` 0.4.0
   setting prefix, so the setting was ignored.
 - The extension no longer fails to activate when `apic` is missing.
 
-[Unreleased]: https://github.com/LucaStarz/apica-vscode/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/LucaStarz/apica-vscode/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/LucaStarz/apica-vscode/releases/tag/v0.6.0
 [0.5.1]: https://github.com/LucaStarz/apica-vscode/releases/tag/v0.5.1
 [0.5.0]: https://github.com/LucaStarz/apica-vscode/releases/tag/v0.5.0
 [0.4.0]: https://github.com/LucaStarz/apica-vscode/releases/tag/v0.4.0

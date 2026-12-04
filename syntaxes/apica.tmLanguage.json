@@ -22,6 +22,9 @@
       "include": "#enum-declarations"
     },
     {
+      "include": "#struct-declarations"
+    },
+    {
       "include": "#keywords"
     },
     {
@@ -144,6 +147,22 @@
         }
       ]
     },
+    "struct-declarations": {
+      "patterns": [
+        {
+          "comment": "`struct Name {`: `struct<…>` is a type, see #types.",
+          "match": "\\b(struct)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.declaration.apica"
+            },
+            "2": {
+              "name": "entity.name.type.struct.apica"
+            }
+          }
+        }
+      ]
+    },
     "keywords": {
       "patterns": [
         {
@@ -152,7 +171,7 @@
         },
         {
           "name": "keyword.declaration.apica",
-          "match": "\\b(specs|entry|func|lambda|var|const|global|import|export)\\b"
+          "match": "\\b(specs|entry|func|lambda|var|const|global|import|export|public|private|constructor|this)\\b|\\bstruct\\b(?!\\s*<)"
         },
         {
           "name": "keyword.operator.word.apica",
@@ -179,8 +198,8 @@
           "match": "\\b(int|uint|float|bool|char|string|list|dict|reference|function|error|any|type)\\b(!)?"
         },
         {
-          "comment": "`enum<Name>`, the type of the values of an enumeration.",
-          "match": "\\b(enum)(?=\\s*<)",
+          "comment": "`enum<Name>` / `struct<Name>`, the type of an enumeration value or of a structure instance.",
+          "match": "\\b(enum|struct)(?=\\s*<)",
           "name": "support.type.primitive.apica"
         }
       ]
@@ -188,8 +207,8 @@
     "builtin-enums": {
       "patterns": [
         {
-          "comment": "`APICA::Key`, the builtin enumeration of keyboard keys.",
-          "match": "\\b(APICA)(::)(Key)\\b",
+          "comment": "`APICA::Key` and `APICA::HourFormat`, the builtin enumerations.",
+          "match": "\\b(APICA)(::)(Key|HourFormat)\\b",
           "captures": {
             "1": {
               "name": "entity.name.namespace.apica"
@@ -199,6 +218,21 @@
             },
             "3": {
               "name": "support.type.enum.apica"
+            }
+          }
+        },
+        {
+          "comment": "`APICA::AppInfo`, the builtin structure describing an installed application.",
+          "match": "\\b(APICA)(::)(AppInfo)\\b",
+          "captures": {
+            "1": {
+              "name": "entity.name.namespace.apica"
+            },
+            "2": {
+              "name": "punctuation.separator.namespace.apica"
+            },
+            "3": {
+              "name": "support.type.struct.apica"
             }
           }
         }
