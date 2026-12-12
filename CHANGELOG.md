@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0]
+
+Targets the language server of `apica-compiler` 0.10.0 (`apic lsp`).
+
+### Added
+
+- Grammar: the `builtin<…>` types (`spritesheet`, `font`, `shader`, `sound`, `file`,
+  `color` and `canvas`).
+- Grammar: the builtin enumerations `APICA::MouseButton`, `APICA::FileMode`,
+  `APICA::GamepadButton` and `APICA::GamepadAxis`, with `APICA::Key` and
+  `APICA::HourFormat`.
+- Grammar: the builtin constants `APICA::PI`, `APICA::TAU`, `APICA::DEFAULT_FONT` and
+  the colours (`APICA::WHITE`, `BLACK`, `TRANSPARENT`, `GRAY`, `LIGHT_GRAY`,
+  `DARK_GRAY`, `RED`, `GREEN`, `BLUE`, `YELLOW`, `CYAN`, `MAGENTA`, `ORANGE`, `PURPLE`,
+  `PINK`, `BROWN`).
+
 ## [0.6.0]
 
 Targets the language server of `apica-compiler` 0.8.1 (`apic lsp`): structures

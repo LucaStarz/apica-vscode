@@ -8,16 +8,19 @@ Apica source files (`.apc`) and connects VS Code to the language server shipped 
 
 - Syntax highlighting (comments, strings, raw strings, characters, numbers, keywords
   including `struct`, `public`, `private`, `constructor` and `this`, types including
-  `function<…>`, `enum<…>` and `struct<…>`, enumeration and structure declarations,
-  import aliases, `APICA::` package calls, `APICA::Key`, `APICA::HourFormat` and
-  `APICA::AppInfo`, function calls, operators).
+  `function<…>`, `enum<…>`, `struct<…>` and `builtin<…>` (`builtin<font>`,
+  `builtin<color>`, `builtin<canvas>`…), enumeration and structure declarations,
+  import aliases, `APICA::` package calls, the builtin enumerations (`APICA::Key`,
+  `HourFormat`, `MouseButton`, `FileMode`, `GamepadButton`, `GamepadAxis`), the
+  builtin structure `APICA::AppInfo`, the builtin constants (`APICA::PI`, `TAU`,
+  `DEFAULT_FONT` and the colours such as `APICA::WHITE`), function calls, operators).
 - Editor configuration: `//` and `/* */` comments, bracket matching, auto-closing and
   surrounding pairs, auto-indentation on `{` / `}`.
 - Everything `apic lsp` provides: diagnostics (including the errors of imported
   files), hover, completion (exported names after `Alias::`, enumeration members after
   `Name.`, attributes and methods after `instance.`), signature help, go to definition,
   find references, rename, document outline and semantic highlighting. The extension
-  targets `apic` 0.8.1.
+  targets `apic` 0.10.0.
 
 ## Requirements
 
