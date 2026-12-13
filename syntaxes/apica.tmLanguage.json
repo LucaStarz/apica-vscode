@@ -170,7 +170,7 @@
       "patterns": [
         {
           "name": "keyword.control.apica",
-          "match": "\\b(if|else|while|for|return|break|continue|try|catch|finally|throw)\\b"
+          "match": "\\b(if|else|switch|case|default|while|for|return|break|continue|try|catch|finally|throw)\\b"
         },
         {
           "name": "keyword.declaration.apica",
@@ -230,8 +230,8 @@
     "builtin-enums": {
       "patterns": [
         {
-          "comment": "The builtin enumerations: `APICA::Key`, `HourFormat`, `MouseButton`, `FileMode`, `GamepadButton` and `GamepadAxis`.",
-          "match": "\\b(APICA)(::)(Key|HourFormat|MouseButton|FileMode|GamepadButton|GamepadAxis)\\b",
+          "comment": "The builtin enumerations: `APICA::Key`, `HourFormat`, `MouseButton`, `FileMode`, `GamepadButton`, `GamepadAxis`, `TextAlign` and `BlendMode`.",
+          "match": "\\b(APICA)(::)(Key|HourFormat|MouseButton|FileMode|GamepadButton|GamepadAxis|TextAlign|BlendMode)\\b",
           "captures": {
             "1": {
               "name": "entity.name.namespace.apica"
@@ -245,8 +245,8 @@
           }
         },
         {
-          "comment": "`APICA::AppInfo`, the builtin structure describing an installed application.",
-          "match": "\\b(APICA)(::)(AppInfo)\\b",
+          "comment": "The builtin structures: `APICA::AppInfo`, describing an installed application, and `APICA::MoveResult`, returned by `APICA::MoveRect`.",
+          "match": "\\b(APICA)(::)(AppInfo|MoveResult)\\b",
           "captures": {
             "1": {
               "name": "entity.name.namespace.apica"

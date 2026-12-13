@@ -11,8 +11,9 @@ Apica source files (`.apc`) and connects VS Code to the language server shipped 
   `function<…>`, `enum<…>`, `struct<…>` and `builtin<…>` (`builtin<font>`,
   `builtin<color>`, `builtin<canvas>`…), enumeration and structure declarations,
   import aliases, `APICA::` package calls, the builtin enumerations (`APICA::Key`,
-  `HourFormat`, `MouseButton`, `FileMode`, `GamepadButton`, `GamepadAxis`), the
-  builtin structure `APICA::AppInfo`, the builtin constants (`APICA::PI`, `TAU`,
+  `HourFormat`, `MouseButton`, `FileMode`, `GamepadButton`, `GamepadAxis`,
+  `TextAlign`, `BlendMode`), the builtin structures (`APICA::AppInfo`,
+  `MoveResult`), the builtin constants (`APICA::PI`, `TAU`,
   `DEFAULT_FONT` and the colours such as `APICA::WHITE`), function calls, operators).
 - Editor configuration: `//` and `/* */` comments, bracket matching, auto-closing and
   surrounding pairs, auto-indentation on `{` / `}`.
@@ -20,7 +21,7 @@ Apica source files (`.apc`) and connects VS Code to the language server shipped 
   files), hover, completion (exported names after `Alias::`, enumeration members after
   `Name.`, attributes and methods after `instance.`), signature help, go to definition,
   find references, rename, document outline and semantic highlighting. The extension
-  targets `apic` 0.10.0.
+  targets `apic` 0.11.0.
 
 ## Requirements
 
