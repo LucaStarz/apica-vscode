@@ -15,13 +15,16 @@ Apica source files (`.apc`) and connects VS Code to the language server shipped 
   `TextAlign`, `BlendMode`), the builtin structures (`APICA::AppInfo`,
   `MoveResult`), the builtin constants (`APICA::PI`, `TAU`,
   `DEFAULT_FONT` and the colours such as `APICA::WHITE`), function calls, operators).
+- Highlighting of Doxygen comments (`/** … */`, `///`, `///<`…): commands such as `@param`,
+  names of the parameters and code. Enter continues them on the next line, and the language
+  server completes their commands and shows them in the hover.
 - Editor configuration: `//` and `/* */` comments, bracket matching, auto-closing and
   surrounding pairs, auto-indentation on `{` / `}`.
 - Everything `apic lsp` provides: diagnostics (including the errors of imported
   files), hover, completion (exported names after `Alias::`, enumeration members after
   `Name.`, attributes and methods after `instance.`), signature help, go to definition,
   find references, rename, document outline and semantic highlighting. The extension
-  targets `apic` 0.12.0.
+  targets `apic` 0.13.0.
 
 ## Requirements
 
