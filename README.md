@@ -21,7 +21,7 @@ Apica source files (`.apc`) and connects VS Code to the language server shipped 
   files), hover, completion (exported names after `Alias::`, enumeration members after
   `Name.`, attributes and methods after `instance.`), signature help, go to definition,
   find references, rename, document outline and semantic highlighting. The extension
-  targets `apic` 0.11.0.
+  targets `apic` 0.12.0.
 
 ## Requirements
 

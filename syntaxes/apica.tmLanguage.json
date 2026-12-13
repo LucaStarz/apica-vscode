@@ -169,8 +169,29 @@
     "keywords": {
       "patterns": [
         {
+          "comment": "`in` is only a keyword in `foreach (const item in …)`.",
+          "match": "\\b(foreach)\\s*\\(\\s*(const)\\s+(\\w+)(?:\\s*(,)\\s*(\\w+))?\\s+(in)\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.control.apica"
+            },
+            "2": {
+              "name": "keyword.declaration.apica"
+            },
+            "3": {
+              "name": "variable.other.apica"
+            },
+            "5": {
+              "name": "variable.other.apica"
+            },
+            "6": {
+              "name": "keyword.control.apica"
+            }
+          }
+        },
+        {
           "name": "keyword.control.apica",
-          "match": "\\b(if|else|switch|case|default|while|for|return|break|continue|try|catch|finally|throw)\\b"
+          "match": "\\b(if|else|switch|case|default|while|for|foreach|return|break|continue|try|catch|finally|throw)\\b"
         },
         {
           "name": "keyword.declaration.apica",
@@ -311,7 +332,7 @@
       "patterns": [
         {
           "name": "keyword.operator.apica",
-          "match": "(\\+\\+|--|\\+=|-=|\\*=|/=|%=|<<=|>>=|&=|\\|=|\\^=|==|!=|<=|>=|<<|>>|&&|\\|\\||\\?\\.|[+\\-*/%=<>!&|^~?:])"
+          "match": "(\\+\\+|--|\\+=|-=|\\*=|/=|%=|<<=|>>=|&=|\\|=|\\^=|==|!=|<=|>=|<<|>>|&&|\\|\\||\\?\\.|\\?\\?|\\.\\.|[+\\-*/%=<>!&|^~?:])"
         }
       ]
     }
